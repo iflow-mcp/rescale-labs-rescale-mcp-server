@@ -1,0 +1,60 @@
+name: Code Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  black-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Python and uv
+        uses: ./.github/workflows/actions/setup-composite
+      - name: Install and run black
+        run: |
+          files=$(git diff --diff-filter=d --name-only origin/${{ github.base_ref }}..HEAD | grep "\.py$" | grep -vE "config|examples|fabfile|manage.py|migrations|venv|build" | tr '\n' ' ' || true)
+          if [ -n "$files" ];then uv sync --group black;else exit 0; fi
+          uv run --group black black --check -v --config ${{ github.workspace }}/pyproject.toml $files
+  isort-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Python and uv
+        uses: ./.github/workflows/actions/setup-composite
+      - name: Install and run isort
+        run: |
+          files=$(git diff --diff-filter=d --name-only origin/${{ github.base_ref }}..HEAD | grep "\.py$" | grep -vE "config|examples|fabfile|manage.py|migrations|venv|build" | tr '\n' ' ' || true)
+          if [ -n "$files" ];then uv sync --group isort;else exit 0; fi
+          uv run --group isort isort -v --check --profile black --settings-path ${{ github.workspace }}/pyproject.toml --atomic $files
+  pylint-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Python and uv
+        uses: ./.github/workflows/actions/setup-composite
+      - name: Install and run pylint
+        run: |
+          changed_python_files=$(git diff --diff-filter=d --name-only origin/${{ github.base_ref }}..HEAD | grep "\.py$" | grep -vE "config|examples|fabfile|manage.py|migrations|venv|build" | tr '\n' ' ' || true)
+          if [ -n "$changed_python_files" ];then uv sync --group pylint;else exit 0; fi
+          uv run --group pylint pylint .
+  mypy-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Python and uv
+        uses: ./.github/workflows/actions/setup-composite
+      - name: Install and run mypy
+        run: |
+          changed_python_files=$(git diff --diff-filter=d --name-only origin/${{ github.base_ref }}..HEAD | grep "\.py$" | grep -vE "config|examples|fabfile|manage.py|migrations|venv|build" | tr '\n' ' ' || true)
+          if [ -n "$changed_python_files" ];then uv sync --group mypy;else exit 0; fi
+          uv run --group mypy mypy .

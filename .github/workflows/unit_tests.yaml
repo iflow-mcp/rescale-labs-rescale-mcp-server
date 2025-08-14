@@ -1,0 +1,22 @@
+name: Run Unit Tests
+
+on:
+  workflow_run:
+    workflows: ["Code Validation"]
+    types:
+      - completed
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python and uv
+        uses: ./.github/workflows/actions/setup-composite
+      - name: Run pytest
+        run: |
+          changed_python_files=$(git diff --diff-filter=d --name-only origin/${{ github.base_ref }}..HEAD | grep "\.py$" | grep -vE "config|examples|fabfile|manage.py|migrations|venv|build" | tr '\n' ' ' || true)
+          if [ -n "$changed_python_files" ];then uv sync --group dev;else exit 0; fi
+          uv run --group dev pytest -vv --cov="src" .
