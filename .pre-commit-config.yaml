@@ -20,6 +20,25 @@ repos:
 
   - repo: local
     hooks:
+      - id: black
+        name: black
+        entry: uv run --group black black
+        language: system
+        types: [python]
+        args: ["--config", "pyproject.toml"]
+      - id: isort
+        name: isort
+        entry: uv run --group isort isort
+        language: system
+        types: [python]
+        args: ["--settings-path", "pyproject.toml"]
+      - id: mypy
+        name: Validate types with MyPy
+        entry: uv run --group mypy mypy
+        language: system
+        types: [python]
+        args: ["--config-file", "pyproject.toml"]
+        pass_filenames: false
       - id: pylint
         name: pylint
         entry: uv run --group pylint pylint
@@ -30,20 +49,3 @@ repos:
             "-sn", # Don't display the score
             "--rcfile=.pylintrc", # Link to your config file
           ]
-      - id: black
-        name: black
-        entry: uv run --group black black
-        language: system
-        types: [python]
-        args: ["--check", --config=pyproject.toml]
-      - id: isort
-        name: isort
-        entry: uv run --group isort isort
-        language: system
-        types: [python]
-      - id: mypy
-        name: Validate types with MyPy
-        entry: uv run --group mypy mypy --config-file pyproject.toml .
-        language: system
-        types: [python]
-        pass_filenames: false

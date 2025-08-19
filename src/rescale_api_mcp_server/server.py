@@ -43,20 +43,6 @@ def create_api_mcp_server(user_token: str, base_url: str) -> FastMCP:
 
     client = create_rescale_client(user_token, base_url)
 
-    async def list_core_types_fast(**kwargs):
-        """List core types with performance optimizations enabled."""
-        # Always add prefetch=true and fepf=true for faster response
-        params = dict(kwargs)
-        params["prefetch"] = True
-        params["fepf"] = True
-
-        # Remove None values from params
-        params = {k: v for k, v in params.items() if v is not None}
-
-        response = await client.get("/coretypes/", params=params)
-        response.raise_for_status()
-        return response.json()
-
     mcp = FastMCP.from_openapi(
         openapi_spec=get_rescale_api_spec(base_url),
         client=client,

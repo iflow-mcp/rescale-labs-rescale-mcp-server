@@ -141,12 +141,19 @@ async def main():
                 print("\n" + "=" * 80)
 
                 # Test calling different tools to see which work
-                tools_to_test = ["list_core_types", "list_analyses", "list_jobs"]
+                tools_to_test = [
+                    "list_core_types",
+                    "list_analyses",
+                    "list_jobs",
+                    "list_files",
+                ]
 
                 for tool_name in tools_to_test:
                     logger.info(f"🧪 Testing {tool_name} tool...")
                     try:
-                        result = await session.call_tool(tool_name, {})
+                        # Use smaller page size for list_files to avoid timeout
+                        params = {"page_size": 5} if tool_name == "list_files" else {}
+                        result = await session.call_tool(tool_name, params)
                         print(f"\n✅ {tool_name} tool executed successfully!")
                         if hasattr(result, "content") and result.content:
                             content = (
@@ -159,7 +166,11 @@ async def main():
                             print(f"📊 Response: {result}")
                     except Exception as e:
                         print(f"\n❌ Error calling {tool_name}: {e}")
-                        if "503" in str(e):
+                        if "timeout" in str(e).lower():
+                            print(
+                                f"   ⏰ Timeout - {tool_name} endpoint taking too long"
+                            )
+                        elif "503" in str(e):
                             print(
                                 f"   🔍 503 Service Unavailable - {tool_name} endpoint is down"
                             )

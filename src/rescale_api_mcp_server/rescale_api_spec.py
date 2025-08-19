@@ -74,7 +74,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             "/coretypes/": {
                 "get": {
                     "summary": "List available core types",
-                    "description": "Get all available hardware core types with pricing and specifications. Performance optimization parameters (prefetch=true&fepf=true) are automatically applied for faster response times.",
+                    "description": "Get all available hardware core types with pricing and specifications. Always use (prefetch=true&fepf=true) for faster response times.",
                     "operationId": "list_core_types",
                     "parameters": [
                         {"name": "page", "in": "query", "schema": {"type": "integer"}},
@@ -229,21 +229,52 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                 "properties": {
                                                     "analysis": {
                                                         "type": "object",
-                                                        "required": ["code", "version"],
+                                                        "required": ["code"],
                                                         "properties": {
                                                             "code": {
                                                                 "type": "string",
-                                                                "description": "Analysis code (e.g. 'user_included')",
+                                                                "description": "Analysis code (e.g. 'user_included', 'openfoam')",
                                                             },
                                                             "version": {
                                                                 "type": "string",
-                                                                "description": "Analysis version",
+                                                                "description": "Analysis version (optional, will use default if not specified)",
                                                             },
                                                         },
                                                     },
                                                     "command": {
                                                         "type": "string",
                                                         "description": "Command to execute",
+                                                    },
+                                                    "envVars": {
+                                                        "type": "object",
+                                                        "description": "Environment variables for the analysis",
+                                                        "additionalProperties": {
+                                                            "type": "string"
+                                                        },
+                                                    },
+                                                    "flags": {
+                                                        "type": "object",
+                                                        "description": "Analysis-specific flags",
+                                                    },
+                                                    "useMpi": {
+                                                        "type": "boolean",
+                                                        "description": "Whether to use MPI",
+                                                        "default": False,
+                                                    },
+                                                    "useRescaleLicense": {
+                                                        "type": "boolean",
+                                                        "description": "Whether to use Rescale-provided license",
+                                                        "default": False,
+                                                    },
+                                                    "flags": {
+                                                        "type": "object",
+                                                        "description": "Analysis execution flags",
+                                                        "properties": {
+                                                            "igCv": {
+                                                                "type": "boolean",
+                                                                "description": "Ignore convergence flag",
+                                                            }
+                                                        },
                                                     },
                                                     "inputFiles": {
                                                         "type": "array",
@@ -258,13 +289,45 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                             },
                                                         },
                                                     },
+                                                    "inputFolders": {
+                                                        "type": "array",
+                                                        "description": "Input folders for the job",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string",
+                                                                    "description": "Folder ID",
+                                                                }
+                                                            },
+                                                        },
+                                                    },
                                                     "hardware": {
                                                         "type": "object",
                                                         "description": "Hardware configuration",
+                                                        "required": ["coresPerSlot"],
                                                         "properties": {
                                                             "coreType": {
-                                                                "type": "string",
-                                                                "description": "Core type (e.g. 'emerald')",
+                                                                "type": "object",
+                                                                "description": "Core type configuration. Use either this or coreClass.",
+                                                                "properties": {
+                                                                    "code": {
+                                                                        "type": "string",
+                                                                        "description": "Core type code (e.g. 'emerald', 'standard-plus')",
+                                                                    }
+                                                                },
+                                                                "required": ["code"],
+                                                            },
+                                                            "coreClass": {
+                                                                "type": "object",
+                                                                "description": "Core type set configuration. Use either this or coreType.",
+                                                                "properties": {
+                                                                    "code": {
+                                                                        "type": "string",
+                                                                        "description": "Core type set code",
+                                                                    }
+                                                                },
+                                                                "required": ["code"],
                                                             },
                                                             "coresPerSlot": {
                                                                 "type": "integer",
@@ -272,13 +335,46 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                             },
                                                             "slots": {
                                                                 "type": "integer",
-                                                                "description": "Number of slots",
+                                                                "description": "Number of slots (defaults to 1 if not specified)",
+                                                                "default": 1,
                                                             },
                                                             "walltime": {
                                                                 "type": "integer",
-                                                                "description": "Maximum runtime in minutes",
+                                                                "description": "Maximum runtime in minutes (for workstations) or hours (for compute jobs)",
+                                                            },
+                                                            "type": {
+                                                                "type": "string",
+                                                                "description": "Hardware type: 'compute' for batch jobs (default), 'workstation' for interactive sessions, 'mountable_storage' for storage devices",
+                                                                "enum": [
+                                                                    "compute",
+                                                                    "workstation",
+                                                                    "mountable_storage",
+                                                                ],
+                                                                "default": "compute",
+                                                            },
+                                                            "autosuspend": {
+                                                                "type": "boolean",
+                                                                "description": "Whether to automatically suspend the job when idle",
+                                                                "default": False,
                                                             },
                                                         },
+                                                    },
+                                                    "onDemandLicenseSeller": {
+                                                        "type": "string",
+                                                        "description": "On-demand license seller (optional)",
+                                                    },
+                                                    "envVars": {
+                                                        "type": "object",
+                                                        "description": "Environment variables for the job",
+                                                    },
+                                                    "postProcessScript": {
+                                                        "type": "string",
+                                                        "description": "Post-process script file ID",
+                                                    },
+                                                    "postProcessScriptCommand": {
+                                                        "type": "string",
+                                                        "description": "Post-process script command",
+                                                        "default": "",
                                                     },
                                                 },
                                             },
@@ -374,8 +470,23 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                     "selector": {
                                                         "type": "string",
                                                         "description": "File selector pattern",
-                                                    }
+                                                    },
+                                                    "caseSensitive": {
+                                                        "type": "boolean",
+                                                        "description": "Whether pattern matching is case sensitive",
+                                                        "default": False,
+                                                    },
+                                                    "include": {
+                                                        "type": "boolean",
+                                                        "description": "Whether to include or exclude matching files",
+                                                        "default": True,
+                                                    },
+                                                    "filterType": {
+                                                        "type": "string",
+                                                        "description": "Type of filter",
+                                                    },
                                                 },
+                                                "required": ["selector"],
                                             },
                                         },
                                         "resourceFilters": {
@@ -391,12 +502,19 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                     "include": {
                                                         "type": "boolean",
                                                         "description": "Whether to include or exclude",
+                                                        "default": True,
                                                     },
                                                     "filterType": {
                                                         "type": "string",
                                                         "description": "Type of filter",
                                                     },
+                                                    "caseSensitive": {
+                                                        "type": "boolean",
+                                                        "description": "Whether pattern matching is case sensitive",
+                                                        "default": False,
+                                                    },
                                                 },
+                                                "required": ["selector"],
                                             },
                                         },
                                         "billingPriorityValue": {
@@ -419,6 +537,57 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                         "projectId": {
                                             "type": "string",
                                             "description": "External project ID for job assignment",
+                                        },
+                                        "description": {
+                                            "type": "string",
+                                            "description": "Job description",
+                                            "default": "",
+                                        },
+                                        "cidrRule": {
+                                            "type": "string",
+                                            "description": "CIDR rule for network access",
+                                            "default": "",
+                                        },
+                                        "clonedFrom": {
+                                            "type": "string",
+                                            "description": "ID of job this was cloned from (if applicable)",
+                                        },
+                                        "attachedJobs": {
+                                            "type": "array",
+                                            "description": "Array of attached job IDs",
+                                            "items": {"type": "string"},
+                                        },
+                                        "inputFileParseTask": {
+                                            "type": "string",
+                                            "description": "Input file parse task ID",
+                                            "default": "",
+                                        },
+                                        "isTemplate": {
+                                            "type": "boolean",
+                                            "description": "Whether this job is a template",
+                                            "default": False,
+                                        },
+                                        "templatedFrom": {
+                                            "type": "string",
+                                            "description": "ID of template this job was created from",
+                                        },
+                                        "customFieldValue": {
+                                            "type": "string",
+                                            "description": "Custom field value",
+                                            "default": "",
+                                        },
+                                        "studyId": {
+                                            "type": "string",
+                                            "description": "Study ID for grouped jobs",
+                                        },
+                                        "jobAutomations": {
+                                            "type": "array",
+                                            "description": "Array of job automation configurations",
+                                            "items": {"type": "object"},
+                                        },
+                                        "autoAttachCloudfilesystem": {
+                                            "type": "string",
+                                            "description": "Cloud filesystem to auto-attach",
                                         },
                                     },
                                 }
@@ -1117,15 +1286,33 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/files/": {
                 "get": {
-                    "summary": "List all files",
-                    "description": "Get all files owned by the user",
+                    "summary": "List all files (owned only - optimized)",
+                    "description": "Get all files owned by the user. For optimal performance, always set owner=1 to exclude shared files unless specifically requesting shared files.",
                     "operationId": "list_files",
                     "parameters": [
-                        {"name": "page", "in": "query", "schema": {"type": "integer"}},
+                        {
+                            "name": "page",
+                            "in": "query",
+                            "schema": {"type": "integer"},
+                            "description": "Page number for pagination (starts at 1)",
+                        },
                         {
                             "name": "page_size",
                             "in": "query",
                             "schema": {"type": "integer"},
+                            "description": "Number of results per page",
+                        },
+                        {
+                            "name": "search",
+                            "in": "query",
+                            "schema": {"type": "string"},
+                            "description": "The (partial) file name to search for",
+                        },
+                        {
+                            "name": "owner",
+                            "in": "query",
+                            "schema": {"type": "integer", "default": 1},
+                            "description": "Always set to 1 to exclude shared files for better performance",
                         },
                     ],
                     "responses": {"200": {"description": "List of files"}},
