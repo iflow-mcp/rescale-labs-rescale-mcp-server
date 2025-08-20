@@ -21,7 +21,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                     "in": "header",
                     "name": "Authorization",
                     "description": "API token authentication. Use format: 'Token YOUR_API_TOKEN'",
-                }
+                },
             },
             "schemas": {
                 "CustomField": {
@@ -67,7 +67,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "description": "Allow custom values for select fields",
                         },
                     },
-                }
+                },
             },
         },
         "paths": {
@@ -97,7 +97,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                         },
                     ],
                     "responses": {"200": {"description": "List of core types"}},
-                }
+                },
             },
             "/analyses/": {
                 "get": {
@@ -113,7 +113,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                         },
                     ],
                     "responses": {"200": {"description": "List of software analyses"}},
-                }
+                },
             },
             "/analyses/minimal/": {
                 "get": {
@@ -129,9 +129,9 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                         },
                     ],
                     "responses": {
-                        "200": {"description": "Minimal list of software analyses"}
+                        "200": {"description": "Minimal list of software analyses"},
                     },
-                }
+                },
             },
             "/jobs/": {
                 "get": {
@@ -249,12 +249,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                         "type": "object",
                                                         "description": "Environment variables for the analysis",
                                                         "additionalProperties": {
-                                                            "type": "string"
+                                                            "type": "string",
                                                         },
-                                                    },
-                                                    "flags": {
-                                                        "type": "object",
-                                                        "description": "Analysis-specific flags",
                                                     },
                                                     "useMpi": {
                                                         "type": "boolean",
@@ -273,7 +269,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                             "igCv": {
                                                                 "type": "boolean",
                                                                 "description": "Ignore convergence flag",
-                                                            }
+                                                            },
                                                         },
                                                     },
                                                     "inputFiles": {
@@ -285,7 +281,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                                 "id": {
                                                                     "type": "string",
                                                                     "description": "File ID",
-                                                                }
+                                                                },
                                                             },
                                                         },
                                                     },
@@ -298,7 +294,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                                 "id": {
                                                                     "type": "string",
                                                                     "description": "Folder ID",
-                                                                }
+                                                                },
                                                             },
                                                         },
                                                     },
@@ -314,7 +310,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                                     "code": {
                                                                         "type": "string",
                                                                         "description": "Core type code (e.g. 'emerald', 'standard-plus')",
-                                                                    }
+                                                                    },
                                                                 },
                                                                 "required": ["code"],
                                                             },
@@ -325,7 +321,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                                     "code": {
                                                                         "type": "string",
                                                                         "description": "Core type set code",
-                                                                    }
+                                                                    },
                                                                 },
                                                                 "required": ["code"],
                                                             },
@@ -436,7 +432,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                 "id": {
                                                     "type": "string",
                                                     "description": "Parameter file ID",
-                                                }
+                                                },
                                             },
                                         },
                                         "caseFile": {
@@ -446,7 +442,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                 "id": {
                                                     "type": "string",
                                                     "description": "Case file ID",
-                                                }
+                                                },
                                             },
                                         },
                                         "expectedRuns": {
@@ -590,8 +586,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                             "description": "Cloud filesystem to auto-attach",
                                         },
                                     },
-                                }
-                            }
+                                },
+                            },
                         },
                     },
                     "responses": {"201": {"description": "Job created successfully"}},
@@ -618,8 +614,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                             "description": "If true, also delete associated input files",
                                         },
                                     },
-                                }
-                            }
+                                },
+                            },
                         },
                     },
                     "responses": {"204": {"description": "Jobs deleted successfully"}},
@@ -636,7 +632,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {"200": {"description": "Job details"}},
                 },
@@ -650,7 +646,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "requestBody": {
                         "content": {
@@ -667,9 +663,9 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                             "description": "Priority setting",
                                         },
                                     },
-                                }
-                            }
-                        }
+                                },
+                            },
+                        },
                     },
                     "responses": {"200": {"description": "Job updated successfully"}},
                 },
@@ -683,7 +679,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {"204": {"description": "Job deleted successfully"}},
                 },
@@ -699,10 +695,10 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {"200": {"description": "Job submitted successfully"}},
-                }
+                },
             },
             "/jobs/{job_id}/statuses/": {
                 "get": {
@@ -715,10 +711,10 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {"200": {"description": "Job status history"}},
-                }
+                },
             },
             "/jobs/{job_id}/files/": {
                 "get": {
@@ -741,7 +737,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                         },
                     ],
                     "responses": {"200": {"description": "Job output files"}},
-                }
+                },
             },
             "/jobs/{job_id}/runs/": {
                 "get": {
@@ -754,10 +750,10 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {"200": {"description": "Job runs"}},
-                }
+                },
             },
             "/jobs/{job_id}/runs/{run_id}/": {
                 "get": {
@@ -779,7 +775,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                         },
                     ],
                     "responses": {"200": {"description": "Run details"}},
-                }
+                },
             },
             "/jobs/{job_id}/runs/{run_id}/files/": {
                 "get": {
@@ -801,7 +797,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                         },
                     ],
                     "responses": {"200": {"description": "Run output files"}},
-                }
+                },
             },
             "/jobs/{job_id}/runs/{run_id}/directory-contents/": {
                 "get": {
@@ -823,7 +819,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                         },
                     ],
                     "responses": {"200": {"description": "Directory contents"}},
-                }
+                },
             },
             "/jobs/{job_id}/stop/": {
                 "post": {
@@ -836,52 +832,12 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {
-                        "202": {"description": "Stop request submitted successfully"}
+                        "202": {"description": "Stop request submitted successfully"},
                     },
-                }
-            },
-            "/jobs/{job_id}/force_stop/": {
-                "post": {
-                    "summary": "Force stop a running job",
-                    "description": "Forcefully terminate job application, output files will still be saved",
-                    "operationId": "force_stop_job",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "responses": {
-                        "202": {
-                            "description": "Force stop request submitted successfully"
-                        }
-                    },
-                }
-            },
-            "/jobs/{job_id}/shutdown/": {
-                "post": {
-                    "summary": "Immediately shutdown job",
-                    "description": "Immediately terminate job, all output data will be lost (use with caution)",
-                    "operationId": "shutdown_job",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "responses": {
-                        "202": {
-                            "description": "Shutdown request submitted successfully"
-                        }
-                    },
-                }
+                },
             },
             "/jobs/{job_id}/suspend/": {
                 "post": {
@@ -894,12 +850,14 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {
-                        "202": {"description": "Suspend request submitted successfully"}
+                        "202": {
+                            "description": "Suspend request submitted successfully",
+                        },
                     },
-                }
+                },
             },
             "/jobs/{job_id}/resume/": {
                 "post": {
@@ -912,377 +870,12 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {
-                        "202": {"description": "Resume request submitted successfully"}
-                    },
-                }
-            },
-            "/jobs/{job_id}/share/": {
-                "post": {
-                    "summary": "Share a job with another user",
-                    "description": "Share job with another user in your organization",
-                    "operationId": "share_job",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "requestBody": {
-                        "required": True,
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "required": ["email"],
-                                    "properties": {
-                                        "email": {
-                                            "type": "string",
-                                            "description": "Email address of user to share with",
-                                        }
-                                    },
-                                }
-                            }
-                        },
-                    },
-                    "responses": {"200": {"description": "Job shared successfully"}},
-                }
-            },
-            "/jobs/{job_id}/cluster_statuses/": {
-                "get": {
-                    "summary": "Get job cluster status history",
-                    "description": "Get the cluster status history for a job",
-                    "operationId": "get_job_cluster_statuses",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "responses": {"200": {"description": "Job cluster status history"}},
-                }
-            },
-            "/jobs/{job_id}/extendedlogs/": {
-                "get": {
-                    "summary": "Get job extended logs",
-                    "description": "Get comprehensive job logs including statuses and user logs",
-                    "operationId": "get_job_extended_logs",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "responses": {"200": {"description": "Job extended logs"}},
-                }
-            },
-            "/jobs/{job_id}/instances/": {
-                "get": {
-                    "summary": "List job instances",
-                    "description": "Get VM instances for a job",
-                    "operationId": "list_job_instances",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "responses": {"200": {"description": "Job instances"}},
-                }
-            },
-            "/jobs/{job_id}/custom-fields/": {
-                "get": {
-                    "summary": "List custom fields on a job",
-                    "description": "Get custom field definitions and values for a job",
-                    "operationId": "list_job_custom_fields",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "responses": {"200": {"description": "Job custom fields"}},
-                },
-                "post": {
-                    "summary": "Submit custom field values for a job",
-                    "description": "Set custom field values on a job",
-                    "operationId": "submit_job_custom_fields",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "requestBody": {
-                        "required": True,
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "description": "Key-value pairs where keys are custom field names",
-                                    "additionalProperties": {
-                                        "oneOf": [
-                                            {"type": "string"},
-                                            {"type": "number"},
-                                            {"type": "boolean"},
-                                            {
-                                                "type": "array",
-                                                "items": {"type": "string"},
-                                            },
-                                        ]
-                                    },
-                                }
-                            }
-                        },
-                    },
-                    "responses": {
-                        "200": {"description": "Custom fields updated successfully"}
+                        "202": {"description": "Resume request submitted successfully"},
                     },
                 },
-            },
-            "/jobs/{job_id}/custom-fields/assigned/": {
-                "post": {
-                    "summary": "Assign custom fields to a job",
-                    "description": "Create custom fields specific to a job",
-                    "operationId": "assign_job_custom_fields",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "requestBody": {
-                        "required": True,
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "required": ["fields"],
-                                    "properties": {
-                                        "fields": {
-                                            "type": "object",
-                                            "description": "Categories of custom fields",
-                                            "properties": {
-                                                "Context": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "$ref": "#/components/schemas/CustomField"
-                                                    },
-                                                },
-                                                "Inputs": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "$ref": "#/components/schemas/CustomField"
-                                                    },
-                                                },
-                                                "Findings": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "$ref": "#/components/schemas/CustomField"
-                                                    },
-                                                },
-                                            },
-                                        }
-                                    },
-                                }
-                            }
-                        },
-                    },
-                    "responses": {
-                        "200": {"description": "Custom fields assigned successfully"}
-                    },
-                }
-            },
-            "/jobs/{job_id}/tags/": {
-                "get": {
-                    "summary": "Get job tags",
-                    "description": "List all tags on a job",
-                    "operationId": "list_job_tags",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "responses": {"200": {"description": "Job tags"}},
-                },
-                "post": {
-                    "summary": "Add tag to job",
-                    "description": "Add a new tag to a job",
-                    "operationId": "add_job_tag",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "requestBody": {
-                        "required": True,
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "required": ["name"],
-                                    "properties": {
-                                        "name": {
-                                            "type": "string",
-                                            "description": "Tag name to add",
-                                        }
-                                    },
-                                }
-                            }
-                        },
-                    },
-                    "responses": {"200": {"description": "Tag added successfully"}},
-                },
-            },
-            "/jobs/{job_id}/tags/{tag_name}/": {
-                "delete": {
-                    "summary": "Remove tag from job",
-                    "description": "Remove a specific tag from a job",
-                    "operationId": "remove_job_tag",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        },
-                        {
-                            "name": "tag_name",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        },
-                    ],
-                    "responses": {"204": {"description": "Tag removed successfully"}},
-                }
-            },
-            "/jobs/{job_id}/clone/": {
-                "post": {
-                    "summary": "Clone a job",
-                    "description": "Create a new job as a copy of an existing job",
-                    "operationId": "clone_job",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "requestBody": {
-                        "required": True,
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "name": {
-                                            "type": "string",
-                                            "description": "Name for the cloned job",
-                                        }
-                                    },
-                                }
-                            }
-                        },
-                    },
-                    "responses": {"201": {"description": "Job cloned successfully"}},
-                }
-            },
-            "/jobs/{job_id}/metrics/": {
-                "get": {
-                    "summary": "Get job performance metrics",
-                    "description": "Get CPU, memory, and other performance metrics for a running job",
-                    "operationId": "get_job_metrics",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        },
-                        {
-                            "name": "start",
-                            "in": "query",
-                            "schema": {"type": "string", "format": "date-time"},
-                        },
-                        {
-                            "name": "end",
-                            "in": "query",
-                            "schema": {"type": "string", "format": "date-time"},
-                        },
-                        {
-                            "name": "metric",
-                            "in": "query",
-                            "schema": {
-                                "type": "string",
-                                "enum": ["cpu", "memory", "network", "disk"],
-                            },
-                        },
-                    ],
-                    "responses": {"200": {"description": "Job performance metrics"}},
-                }
-            },
-            "/jobs/{job_id}/cost/": {
-                "get": {
-                    "summary": "Get job cost information",
-                    "description": "Get detailed cost breakdown for a job",
-                    "operationId": "get_job_cost",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "responses": {"200": {"description": "Job cost information"}},
-                }
-            },
-            "/jobs/{job_id}/workspace/": {
-                "get": {
-                    "summary": "Get job workspace details",
-                    "description": "Get workspace configuration and access details for a job",
-                    "operationId": "get_job_workspace",
-                    "parameters": [
-                        {
-                            "name": "job_id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        }
-                    ],
-                    "responses": {"200": {"description": "Job workspace details"}},
-                }
-            },
-            "/jobs/custom-fields/": {
-                "get": {
-                    "summary": "List workspace custom fields",
-                    "description": "Get all custom field definitions available in the workspace",
-                    "operationId": "list_workspace_custom_fields",
-                    "responses": {"200": {"description": "Workspace custom fields"}},
-                }
             },
             "/files/": {
                 "get": {
@@ -1348,8 +941,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                             "description": "ID of the Library folder to create the file in (optional, defaults to MyLibrary root folder)",
                                         },
                                     },
-                                }
-                            }
+                                },
+                            },
                         },
                     },
                     "responses": {
@@ -1423,10 +1016,10 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                 "description": "MD5 hash of file content",
                                             },
                                         },
-                                    }
-                                }
+                                    },
+                                },
                             },
-                        }
+                        },
                     },
                 },
             },
@@ -1441,7 +1034,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {"200": {"description": "File metadata"}},
                 },
@@ -1455,7 +1048,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "requestBody": {
                         "required": True,
@@ -1474,12 +1067,12 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                             "enum": [1, 2, 3, 4, 5, 7, 8, 9, 10],
                                         },
                                     },
-                                }
-                            }
+                                },
+                            },
                         },
                     },
                     "responses": {
-                        "200": {"description": "File metadata updated successfully"}
+                        "200": {"description": "File metadata updated successfully"},
                     },
                 },
                 "delete": {
@@ -1492,7 +1085,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {"204": {"description": "File deleted successfully"}},
                 },
@@ -1508,13 +1101,13 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {
                         "200": {"description": "File content"},
                         "206": {"description": "Partial content (for Range requests)"},
                     },
-                }
+                },
             },
             "/files/{file_id}/lines/": {
                 "get": {
@@ -1527,7 +1120,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {
                         "200": {
@@ -1541,65 +1134,272 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                 "type": "array",
                                                 "items": {"type": "string"},
                                                 "description": "Array of strings, each representing a line in the file",
-                                            }
+                                            },
                                         },
-                                    }
-                                }
+                                    },
+                                },
                             },
-                        }
+                        },
                     },
-                }
+                },
             },
-            "/files/{file_id}/tags/": {
-                "get": {
-                    "summary": "Get file tags",
-                    "description": "List all tags on a file",
-                    "operationId": "list_file_tags",
+            # TODO: These endpoints are not yet tested.
+            "/jobs/{job_id}/force_stop/": {
+                "post": {
+                    "summary": "Force stop a running job",
+                    "description": "Forcefully terminate job application, output files will still be saved",
+                    "operationId": "force_stop_job",
                     "parameters": [
                         {
-                            "name": "file_id",
+                            "name": "job_id",
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
                     ],
                     "responses": {
-                        "200": {
-                            "description": "File tags",
-                            "content": {
-                                "application/json": {
-                                    "schema": {
-                                        "type": "array",
-                                        "items": {
+                        "202": {
+                            "description": "Force stop request submitted successfully",
+                        },
+                    },
+                },
+            },
+            "/jobs/{job_id}/shutdown/": {
+                "post": {
+                    "summary": "Immediately shutdown job",
+                    "description": "Immediately terminate job, all output data will be lost (use with caution)",
+                    "operationId": "shutdown_job",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "responses": {
+                        "202": {
+                            "description": "Shutdown request submitted successfully",
+                        },
+                    },
+                },
+            },
+            "/jobs/{job_id}/share/": {
+                "post": {
+                    "summary": "Share a job with another user",
+                    "description": "Share job with another user in your organization",
+                    "operationId": "share_job",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "requestBody": {
+                        "required": True,
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["email"],
+                                    "properties": {
+                                        "email": {
+                                            "type": "string",
+                                            "description": "Email address of user to share with",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                    "responses": {"200": {"description": "Job shared successfully"}},
+                },
+            },
+            "/jobs/{job_id}/cluster_statuses/": {
+                "get": {
+                    "summary": "Get job cluster status history",
+                    "description": "Get the cluster status history for a job",
+                    "operationId": "get_job_cluster_statuses",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "responses": {"200": {"description": "Job cluster status history"}},
+                },
+            },
+            "/jobs/{job_id}/extendedlogs/": {
+                "get": {
+                    "summary": "Get job extended logs",
+                    "description": "Get comprehensive job logs including statuses and user logs",
+                    "operationId": "get_job_extended_logs",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "responses": {"200": {"description": "Job extended logs"}},
+                },
+            },
+            "/jobs/{job_id}/instances/": {
+                "get": {
+                    "summary": "List job instances",
+                    "description": "Get VM instances for a job",
+                    "operationId": "list_job_instances",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "responses": {"200": {"description": "Job instances"}},
+                },
+            },
+            "/jobs/{job_id}/custom-fields/": {
+                "get": {
+                    "summary": "List custom fields on a job",
+                    "description": "Get custom field definitions and values for a job",
+                    "operationId": "list_job_custom_fields",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "responses": {"200": {"description": "Job custom fields"}},
+                },
+                "post": {
+                    "summary": "Submit custom field values for a job",
+                    "description": "Set custom field values on a job",
+                    "operationId": "submit_job_custom_fields",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "requestBody": {
+                        "required": True,
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "Key-value pairs where keys are custom field names",
+                                    "additionalProperties": {
+                                        "oneOf": [
+                                            {"type": "string"},
+                                            {"type": "number"},
+                                            {"type": "boolean"},
+                                            {
+                                                "type": "array",
+                                                "items": {"type": "string"},
+                                            },
+                                        ],
+                                    },
+                                },
+                            },
+                        },
+                    },
+                    "responses": {
+                        "200": {"description": "Custom fields updated successfully"},
+                    },
+                },
+            },
+            "/jobs/{job_id}/custom-fields/assigned/": {
+                "post": {
+                    "summary": "Assign custom fields to a job",
+                    "description": "Create custom fields specific to a job",
+                    "operationId": "assign_job_custom_fields",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "requestBody": {
+                        "required": True,
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["fields"],
+                                    "properties": {
+                                        "fields": {
                                             "type": "object",
+                                            "description": "Categories of custom fields",
                                             "properties": {
-                                                "name": {
-                                                    "type": "string",
-                                                    "description": "The displayed name of the tag",
+                                                "Context": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/CustomField",
+                                                    },
                                                 },
-                                                "normalizedName": {
-                                                    "type": "string",
-                                                    "description": "The normalized name with spaces, dashes, and underscores removed",
+                                                "Inputs": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/CustomField",
+                                                    },
+                                                },
+                                                "Findings": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/CustomField",
+                                                    },
                                                 },
                                             },
                                         },
-                                    }
-                                }
+                                    },
+                                },
                             },
-                        }
+                        },
+                    },
+                    "responses": {
+                        "200": {"description": "Custom fields assigned successfully"},
                     },
                 },
-                "post": {
-                    "summary": "Add tag to file",
-                    "description": "Add a new or existing tag to a file",
-                    "operationId": "add_file_tag",
+            },
+            "/jobs/{job_id}/tags/": {
+                "get": {
+                    "summary": "Get job tags",
+                    "description": "List all tags on a job",
+                    "operationId": "list_job_tags",
                     "parameters": [
                         {
-                            "name": "file_id",
+                            "name": "job_id",
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
+                    ],
+                    "responses": {"200": {"description": "Job tags"}},
+                },
+                "post": {
+                    "summary": "Add tag to job",
+                    "description": "Add a new tag to a job",
+                    "operationId": "add_job_tag",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
                     ],
                     "requestBody": {
                         "required": True,
@@ -1612,46 +1412,49 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                         "name": {
                                             "type": "string",
                                             "description": "Tag name to add",
-                                        }
+                                        },
                                     },
-                                }
-                            }
+                                },
+                            },
                         },
                     },
-                    "responses": {
-                        "200": {
-                            "description": "Tag added successfully",
-                            "content": {
-                                "application/json": {
-                                    "schema": {
-                                        "type": "object",
-                                        "properties": {
-                                            "name": {
-                                                "type": "string",
-                                                "description": "The displayed name of the tag",
-                                            },
-                                            "normalizedName": {
-                                                "type": "string",
-                                                "description": "The normalized name with spaces, dashes, and underscores removed",
-                                            },
-                                        },
-                                    }
-                                }
-                            },
-                        }
-                    },
+                    "responses": {"200": {"description": "Tag added successfully"}},
                 },
+            },
+            "/jobs/{job_id}/tags/{tag_name}/": {
                 "delete": {
-                    "summary": "Remove tag from file",
-                    "description": "Remove a tag from a file",
-                    "operationId": "remove_file_tag",
+                    "summary": "Remove tag from job",
+                    "description": "Remove a specific tag from a job",
+                    "operationId": "remove_job_tag",
                     "parameters": [
                         {
-                            "name": "file_id",
+                            "name": "job_id",
                             "in": "path",
                             "required": True,
                             "schema": {"type": "string"},
-                        }
+                        },
+                        {
+                            "name": "tag_name",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "responses": {"204": {"description": "Tag removed successfully"}},
+                },
+            },
+            "/jobs/{job_id}/clone/": {
+                "post": {
+                    "summary": "Clone a job",
+                    "description": "Create a new job as a copy of an existing job",
+                    "operationId": "clone_job",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
                     ],
                     "requestBody": {
                         "required": True,
@@ -1659,259 +1462,91 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                             "application/json": {
                                 "schema": {
                                     "type": "object",
-                                    "required": ["name"],
                                     "properties": {
                                         "name": {
                                             "type": "string",
-                                            "description": "Tag name to remove",
-                                        }
+                                            "description": "Name for the cloned job",
+                                        },
                                     },
-                                }
-                            }
+                                },
+                            },
                         },
                     },
-                    "responses": {"204": {"description": "Tag removed successfully"}},
+                    "responses": {"201": {"description": "Job cloned successfully"}},
                 },
             },
-            "/files/contents/": {
-                "post": {
-                    "summary": "Upload binary file",
-                    "description": "Upload a binary file to Rescale using multipart/form-data (max 5GB). For text files with MCP client compatibility, use POST /files/ instead. Files larger than 5GB should use Rescale CLI, Transfer Manager, or Enhanced Uploads.",
-                    "operationId": "upload_file",
-                    "requestBody": {
-                        "required": True,
-                        "content": {
-                            "multipart/form-data": {
-                                "schema": {
-                                    "type": "object",
-                                    "required": ["file"],
-                                    "properties": {
-                                        "file": {
-                                            "type": "string",
-                                            "format": "binary",
-                                            "description": "File content as binary data",
-                                        },
-                                        "filename": {
-                                            "type": "string",
-                                            "description": "Name of the file being uploaded (optional, will use original filename if not provided)",
-                                        },
-                                        "typeId": {
-                                            "type": "integer",
-                                            "description": "File type: 1=input, 2=template, 3=parameter, 4=script, 5=output, 7=design variable, 8=case, 9=optimizer, 10=temporary",
-                                            "enum": [1, 2, 3, 4, 5, 7, 8, 9, 10],
-                                            "default": 1,
-                                        },
-                                        "current_folder_id": {
-                                            "type": "string",
-                                            "description": "ID of the Library folder to upload the file to (optional, defaults to MyLibrary root folder)",
-                                        },
-                                    },
-                                },
-                                "encoding": {
-                                    "file": {"contentType": "application/octet-stream"}
-                                },
-                            },
-                            "application/octet-stream": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "binary",
-                                    "description": "Raw file content for direct binary upload",
-                                }
+            "/jobs/{job_id}/metrics/": {
+                "get": {
+                    "summary": "Get job performance metrics",
+                    "description": "Get CPU, memory, and other performance metrics for a running job",
+                    "operationId": "get_job_metrics",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                        {
+                            "name": "start",
+                            "in": "query",
+                            "schema": {"type": "string", "format": "date-time"},
+                        },
+                        {
+                            "name": "end",
+                            "in": "query",
+                            "schema": {"type": "string", "format": "date-time"},
+                        },
+                        {
+                            "name": "metric",
+                            "in": "query",
+                            "schema": {
+                                "type": "string",
+                                "enum": ["cpu", "memory", "network", "disk"],
                             },
                         },
-                    },
-                    "responses": {
-                        "201": {
-                            "description": "File uploaded successfully",
-                            "content": {
-                                "application/json": {
-                                    "schema": {
-                                        "type": "object",
-                                        "properties": {
-                                            "typeId": {
-                                                "type": "integer",
-                                                "description": "File type ID",
-                                            },
-                                            "name": {
-                                                "type": "string",
-                                                "description": "File name",
-                                            },
-                                            "dateUploaded": {
-                                                "type": "string",
-                                                "format": "date-time",
-                                                "description": "Upload timestamp",
-                                            },
-                                            "relativePath": {
-                                                "type": "string",
-                                                "description": "Relative path of the file",
-                                            },
-                                            "encodedEncryptionKey": {
-                                                "type": "string",
-                                                "description": "Encryption key for the file",
-                                            },
-                                            "downloadUrl": {
-                                                "type": "string",
-                                                "description": "URL to download the file",
-                                            },
-                                            "sharedWith": {
-                                                "type": "array",
-                                                "items": {"type": "string"},
-                                                "description": "List of users the file is shared with",
-                                            },
-                                            "decryptedSize": {
-                                                "type": "integer",
-                                                "description": "File size in bytes",
-                                            },
-                                            "owner": {
-                                                "type": "string",
-                                                "description": "File owner email",
-                                            },
-                                            "path": {
-                                                "type": "string",
-                                                "description": "Full storage path",
-                                            },
-                                            "isUploaded": {
-                                                "type": "boolean",
-                                                "description": "Whether upload is complete",
-                                            },
-                                            "viewInBrowser": {
-                                                "type": "boolean",
-                                                "description": "Whether file can be viewed in browser",
-                                            },
-                                            "id": {
-                                                "type": "string",
-                                                "description": "Unique file identifier",
-                                            },
-                                            "isDeleted": {
-                                                "type": "boolean",
-                                                "description": "Whether file is deleted",
-                                            },
-                                            "md5": {
-                                                "type": "string",
-                                                "description": "MD5 hash of file content",
-                                            },
-                                        },
-                                    }
-                                }
-                            },
-                        }
-                    },
+                    ],
+                    "responses": {"200": {"description": "Job performance metrics"}},
                 },
-                "put": {
-                    "summary": "Upload binary file (alternative method)",
-                    "description": "Upload a binary file to Rescale using PUT method with multipart/form-data (max 5GB). For text files with MCP client compatibility, use POST /files/ instead. Files larger than 5GB should use Rescale CLI, Transfer Manager, or Enhanced Uploads.",
-                    "operationId": "upload_file_put",
-                    "requestBody": {
-                        "required": True,
-                        "content": {
-                            "multipart/form-data": {
-                                "schema": {
-                                    "type": "object",
-                                    "required": ["file"],
-                                    "properties": {
-                                        "file": {
-                                            "type": "string",
-                                            "format": "binary",
-                                            "description": "File content as binary data",
-                                        },
-                                        "filename": {
-                                            "type": "string",
-                                            "description": "Name of the file being uploaded (optional, will use original filename if not provided)",
-                                        },
-                                        "typeId": {
-                                            "type": "integer",
-                                            "description": "File type: 1=input, 2=template, 3=parameter, 4=script, 5=output, 7=design variable, 8=case, 9=optimizer, 10=temporary",
-                                            "enum": [1, 2, 3, 4, 5, 7, 8, 9, 10],
-                                            "default": 1,
-                                        },
-                                        "current_folder_id": {
-                                            "type": "string",
-                                            "description": "ID of the Library folder to upload the file to (optional, defaults to MyLibrary root folder)",
-                                        },
-                                    },
-                                },
-                                "encoding": {
-                                    "file": {"contentType": "application/octet-stream"}
-                                },
-                            }
+            },
+            "/jobs/{job_id}/cost/": {
+                "get": {
+                    "summary": "Get job cost information",
+                    "description": "Get detailed cost breakdown for a job",
+                    "operationId": "get_job_cost",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
                         },
-                    },
-                    "responses": {
-                        "201": {
-                            "description": "File uploaded successfully",
-                            "content": {
-                                "application/json": {
-                                    "schema": {
-                                        "type": "object",
-                                        "properties": {
-                                            "typeId": {
-                                                "type": "integer",
-                                                "description": "File type ID",
-                                            },
-                                            "name": {
-                                                "type": "string",
-                                                "description": "File name",
-                                            },
-                                            "dateUploaded": {
-                                                "type": "string",
-                                                "format": "date-time",
-                                                "description": "Upload timestamp",
-                                            },
-                                            "relativePath": {
-                                                "type": "string",
-                                                "description": "Relative path of the file",
-                                            },
-                                            "encodedEncryptionKey": {
-                                                "type": "string",
-                                                "description": "Encryption key for the file",
-                                            },
-                                            "downloadUrl": {
-                                                "type": "string",
-                                                "description": "URL to download the file",
-                                            },
-                                            "sharedWith": {
-                                                "type": "array",
-                                                "items": {"type": "string"},
-                                                "description": "List of users the file is shared with",
-                                            },
-                                            "decryptedSize": {
-                                                "type": "integer",
-                                                "description": "File size in bytes",
-                                            },
-                                            "owner": {
-                                                "type": "string",
-                                                "description": "File owner email",
-                                            },
-                                            "path": {
-                                                "type": "string",
-                                                "description": "Full storage path",
-                                            },
-                                            "isUploaded": {
-                                                "type": "boolean",
-                                                "description": "Whether upload is complete",
-                                            },
-                                            "viewInBrowser": {
-                                                "type": "boolean",
-                                                "description": "Whether file can be viewed in browser",
-                                            },
-                                            "id": {
-                                                "type": "string",
-                                                "description": "Unique file identifier",
-                                            },
-                                            "isDeleted": {
-                                                "type": "boolean",
-                                                "description": "Whether file is deleted",
-                                            },
-                                            "md5": {
-                                                "type": "string",
-                                                "description": "MD5 hash of file content",
-                                            },
-                                        },
-                                    }
-                                }
-                            },
-                        }
-                    },
+                    ],
+                    "responses": {"200": {"description": "Job cost information"}},
+                },
+            },
+            "/jobs/{job_id}/workspace/": {
+                "get": {
+                    "summary": "Get job workspace details",
+                    "description": "Get workspace configuration and access details for a job",
+                    "operationId": "get_job_workspace",
+                    "parameters": [
+                        {
+                            "name": "job_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "responses": {"200": {"description": "Job workspace details"}},
+                },
+            },
+            "/jobs/custom-fields/": {
+                "get": {
+                    "summary": "List workspace custom fields",
+                    "description": "Get all custom field definitions available in the workspace",
+                    "operationId": "list_workspace_custom_fields",
+                    "responses": {"200": {"description": "Workspace custom fields"}},
                 },
             },
             "/data/jobs": {
@@ -1955,7 +1590,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                         },
                     ],
                     "responses": {"200": {"description": "Jobs metadata"}},
-                }
+                },
             },
             "/data/jobs/fields": {
                 "get": {
@@ -1963,7 +1598,371 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                     "description": "Get all available fields for jobs metadata endpoint (Beta)",
                     "operationId": "list_jobs_metadata_fields",
                     "responses": {"200": {"description": "Available fields"}},
-                }
+                },
+            },
+            "/files/contents/": {
+                "post": {
+                    "summary": "Upload binary file",
+                    "description": "Upload a binary file to Rescale using multipart/form-data (max 5GB). For text files with MCP client compatibility, use POST /files/ instead. Files larger than 5GB should use Rescale CLI, Transfer Manager, or Enhanced Uploads.",
+                    "operationId": "upload_file",
+                    "requestBody": {
+                        "required": True,
+                        "content": {
+                            "multipart/form-data": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["file"],
+                                    "properties": {
+                                        "file": {
+                                            "type": "string",
+                                            "format": "binary",
+                                            "description": "File content as binary data",
+                                        },
+                                        "filename": {
+                                            "type": "string",
+                                            "description": "Name of the file being uploaded (optional, will use original filename if not provided)",
+                                        },
+                                        "typeId": {
+                                            "type": "integer",
+                                            "description": "File type: 1=input, 2=template, 3=parameter, 4=script, 5=output, 7=design variable, 8=case, 9=optimizer, 10=temporary",
+                                            "enum": [1, 2, 3, 4, 5, 7, 8, 9, 10],
+                                            "default": 1,
+                                        },
+                                        "current_folder_id": {
+                                            "type": "string",
+                                            "description": "ID of the Library folder to upload the file to (optional, defaults to MyLibrary root folder)",
+                                        },
+                                    },
+                                },
+                                "encoding": {
+                                    "file": {"contentType": "application/octet-stream"},
+                                },
+                            },
+                            "application/octet-stream": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary",
+                                    "description": "Raw file content for direct binary upload",
+                                },
+                            },
+                        },
+                    },
+                    "responses": {
+                        "201": {
+                            "description": "File uploaded successfully",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                            "typeId": {
+                                                "type": "integer",
+                                                "description": "File type ID",
+                                            },
+                                            "name": {
+                                                "type": "string",
+                                                "description": "File name",
+                                            },
+                                            "dateUploaded": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "description": "Upload timestamp",
+                                            },
+                                            "relativePath": {
+                                                "type": "string",
+                                                "description": "Relative path of the file",
+                                            },
+                                            "encodedEncryptionKey": {
+                                                "type": "string",
+                                                "description": "Encryption key for the file",
+                                            },
+                                            "downloadUrl": {
+                                                "type": "string",
+                                                "description": "URL to download the file",
+                                            },
+                                            "sharedWith": {
+                                                "type": "array",
+                                                "items": {"type": "string"},
+                                                "description": "List of users the file is shared with",
+                                            },
+                                            "decryptedSize": {
+                                                "type": "integer",
+                                                "description": "File size in bytes",
+                                            },
+                                            "owner": {
+                                                "type": "string",
+                                                "description": "File owner email",
+                                            },
+                                            "path": {
+                                                "type": "string",
+                                                "description": "Full storage path",
+                                            },
+                                            "isUploaded": {
+                                                "type": "boolean",
+                                                "description": "Whether upload is complete",
+                                            },
+                                            "viewInBrowser": {
+                                                "type": "boolean",
+                                                "description": "Whether file can be viewed in browser",
+                                            },
+                                            "id": {
+                                                "type": "string",
+                                                "description": "Unique file identifier",
+                                            },
+                                            "isDeleted": {
+                                                "type": "boolean",
+                                                "description": "Whether file is deleted",
+                                            },
+                                            "md5": {
+                                                "type": "string",
+                                                "description": "MD5 hash of file content",
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+                "put": {
+                    "summary": "Upload binary file (alternative method)",
+                    "description": "Upload a binary file to Rescale using PUT method with multipart/form-data (max 5GB). For text files with MCP client compatibility, use POST /files/ instead. Files larger than 5GB should use Rescale CLI, Transfer Manager, or Enhanced Uploads.",
+                    "operationId": "upload_file_put",
+                    "requestBody": {
+                        "required": True,
+                        "content": {
+                            "multipart/form-data": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["file"],
+                                    "properties": {
+                                        "file": {
+                                            "type": "string",
+                                            "format": "binary",
+                                            "description": "File content as binary data",
+                                        },
+                                        "filename": {
+                                            "type": "string",
+                                            "description": "Name of the file being uploaded (optional, will use original filename if not provided)",
+                                        },
+                                        "typeId": {
+                                            "type": "integer",
+                                            "description": "File type: 1=input, 2=template, 3=parameter, 4=script, 5=output, 7=design variable, 8=case, 9=optimizer, 10=temporary",
+                                            "enum": [1, 2, 3, 4, 5, 7, 8, 9, 10],
+                                            "default": 1,
+                                        },
+                                        "current_folder_id": {
+                                            "type": "string",
+                                            "description": "ID of the Library folder to upload the file to (optional, defaults to MyLibrary root folder)",
+                                        },
+                                    },
+                                },
+                                "encoding": {
+                                    "file": {"contentType": "application/octet-stream"},
+                                },
+                            },
+                        },
+                    },
+                    "responses": {
+                        "201": {
+                            "description": "File uploaded successfully",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                            "typeId": {
+                                                "type": "integer",
+                                                "description": "File type ID",
+                                            },
+                                            "name": {
+                                                "type": "string",
+                                                "description": "File name",
+                                            },
+                                            "dateUploaded": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "description": "Upload timestamp",
+                                            },
+                                            "relativePath": {
+                                                "type": "string",
+                                                "description": "Relative path of the file",
+                                            },
+                                            "encodedEncryptionKey": {
+                                                "type": "string",
+                                                "description": "Encryption key for the file",
+                                            },
+                                            "downloadUrl": {
+                                                "type": "string",
+                                                "description": "URL to download the file",
+                                            },
+                                            "sharedWith": {
+                                                "type": "array",
+                                                "items": {"type": "string"},
+                                                "description": "List of users the file is shared with",
+                                            },
+                                            "decryptedSize": {
+                                                "type": "integer",
+                                                "description": "File size in bytes",
+                                            },
+                                            "owner": {
+                                                "type": "string",
+                                                "description": "File owner email",
+                                            },
+                                            "path": {
+                                                "type": "string",
+                                                "description": "Full storage path",
+                                            },
+                                            "isUploaded": {
+                                                "type": "boolean",
+                                                "description": "Whether upload is complete",
+                                            },
+                                            "viewInBrowser": {
+                                                "type": "boolean",
+                                                "description": "Whether file can be viewed in browser",
+                                            },
+                                            "id": {
+                                                "type": "string",
+                                                "description": "Unique file identifier",
+                                            },
+                                            "isDeleted": {
+                                                "type": "boolean",
+                                                "description": "Whether file is deleted",
+                                            },
+                                            "md5": {
+                                                "type": "string",
+                                                "description": "MD5 hash of file content",
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+            "/files/{file_id}/tags/": {
+                "get": {
+                    "summary": "Get file tags",
+                    "description": "List all tags on a file",
+                    "operationId": "list_file_tags",
+                    "parameters": [
+                        {
+                            "name": "file_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "File tags",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string",
+                                                    "description": "The displayed name of the tag",
+                                                },
+                                                "normalizedName": {
+                                                    "type": "string",
+                                                    "description": "The normalized name with spaces, dashes, and underscores removed",
+                                                },
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+                "post": {
+                    "summary": "Add tag to file",
+                    "description": "Add a new or existing tag to a file",
+                    "operationId": "add_file_tag",
+                    "parameters": [
+                        {
+                            "name": "file_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "requestBody": {
+                        "required": True,
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["name"],
+                                    "properties": {
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Tag name to add",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Tag added successfully",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                            "name": {
+                                                "type": "string",
+                                                "description": "The displayed name of the tag",
+                                            },
+                                            "normalizedName": {
+                                                "type": "string",
+                                                "description": "The normalized name with spaces, dashes, and underscores removed",
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+                "delete": {
+                    "summary": "Remove tag from file",
+                    "description": "Remove a tag from a file",
+                    "operationId": "remove_file_tag",
+                    "parameters": [
+                        {
+                            "name": "file_id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "requestBody": {
+                        "required": True,
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["name"],
+                                    "properties": {
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Tag name to remove",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                    "responses": {"204": {"description": "Tag removed successfully"}},
+                },
             },
         },
     }

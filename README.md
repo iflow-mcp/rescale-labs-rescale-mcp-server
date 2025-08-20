@@ -13,9 +13,6 @@ A Model Context Protocol (MCP) server that provides access to Rescale's Platform
 
 ### Quick Installation
 ```bash
-# One-line installer (requires prerequisites above)
-bash <(curl -s https://raw.githubusercontent.com/rescale/rescale-mcp/main/install-git.sh)
-
 # Or install directly with pip
 pip install git+https://github.com/rescale/rescale-mcp.git
 

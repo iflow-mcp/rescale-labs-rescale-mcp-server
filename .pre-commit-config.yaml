@@ -37,7 +37,7 @@ repos:
         entry: uv run --group mypy mypy
         language: system
         types: [python]
-        args: ["--config-file", "pyproject.toml"]
+        args: ["--config-file", "pyproject.toml", "src/", "tests/"]
         pass_filenames: false
       - id: pylint
         name: pylint

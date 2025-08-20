@@ -57,22 +57,23 @@ def main():
     """Main entry point for the Rescale MCP Server."""
     parser = argparse.ArgumentParser(
         description="Rescale Platform API MCP Server",
-        epilog="""
-Examples:
-  rescale-mcp-server --token YOUR_TOKEN --base-url https://platform.rescale.com/api/v3
-  rescale-mcp-server --token YOUR_TOKEN  --base-url https://platform.rescale.com/api/v3 --transport http --port 8000 
-
-Available Endpoints:
-  • Job Management: list, create, submit, delete jobs
-  • File Operations: upload, download, manage files  
-  • Hardware/Software: list core types and analyses
-  • Project Management: view projects and billing
-  • Advanced: job metrics, custom fields, priority queues
-        """,
+        epilog=(
+            "Examples:\n"
+            "  rescale-mcp-server --token YOUR_TOKEN --base-url https://platform.rescale.com/api/v3\n"
+            "  rescale-mcp-server --token YOUR_TOKEN --base-url https://platform.rescale.com/api/v3 --transport http --port 8000\n\n"
+            "Key Features:\n"
+            "  - Job Management: Create, submit, stop, delete jobs (batch, workstation, DOE)\n"
+            "  - Check job status, suspend/resume workstations\n"
+            "  - File Operations: List and download files\n"
+            "  - Hardware/Software: List available core types and analyses\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
 
     parser.add_argument(
-        "--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"]
+        "--log-level",
+        default="INFO",
+        choices=["DEBUG", "INFO", "WARNING", "ERROR"],
     )
     parser.add_argument(
         "--transport",
@@ -81,7 +82,10 @@ Available Endpoints:
         help="Transport mode: stdio or http",
     )
     parser.add_argument(
-        "--port", type=int, default=8000, help="Port for HTTP transport (default: 8000)"
+        "--port",
+        type=int,
+        default=8000,
+        help="Port for HTTP transport (default: 8000)",
     )
     parser.add_argument(
         "--host",
