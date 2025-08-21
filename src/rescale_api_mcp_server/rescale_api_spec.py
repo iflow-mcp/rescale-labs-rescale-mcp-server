@@ -206,7 +206,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                 },
                 "post": {
                     "summary": "Create a new job",
-                    "description": "Submit a new job for execution",
+                    "description": "Submit a new job for execution. Hardware type must be specified and can be compute (default) or interactive for workstations.",
                     "operationId": "create_job",
                     "requestBody": {
                         "required": True,
@@ -233,7 +233,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                         "properties": {
                                                             "code": {
                                                                 "type": "string",
-                                                                "description": "Analysis code (e.g. 'user_included', 'openfoam')",
+                                                                "description": "Analysis code (e.g. for compute 'user_included', 'openfoam' and for interactive workstations 'user_included_e2e_desktop')",
                                                             },
                                                             "version": {
                                                                 "type": "string",
@@ -340,10 +340,10 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                                                             },
                                                             "type": {
                                                                 "type": "string",
-                                                                "description": "Hardware type: 'compute' for batch jobs (default), 'workstation' for interactive sessions, 'mountable_storage' for storage devices",
+                                                                "description": "Hardware type: 'compute' for batch jobs (default), 'interactive' for workstations, 'mountable_storage' for storage devices",
                                                                 "enum": [
                                                                     "compute",
-                                                                    "workstation",
+                                                                    "interactive",
                                                                     "mountable_storage",
                                                                 ],
                                                                 "default": "compute",
@@ -1143,11 +1143,11 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                     },
                 },
             },
-            # TODO: These endpoints are not yet tested.
+            # 🧪  EXPERIMENTAL ENDPOINTS - These tools may not work correctly
             "/jobs/{job_id}/force_stop/": {
                 "post": {
-                    "summary": "Force stop a running job",
-                    "description": "Forcefully terminate job application, output files will still be saved",
+                    "summary": "🧪 [EXPERIMENTAL] Force stop a running job",
+                    "description": "Forcefully terminate job application, output files will still be saved.",
                     "operationId": "force_stop_job",
                     "parameters": [
                         {
@@ -1166,8 +1166,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/shutdown/": {
                 "post": {
-                    "summary": "Immediately shutdown job",
-                    "description": "Immediately terminate job, all output data will be lost (use with caution)",
+                    "summary": "🧪 [EXPERIMENTAL] Immediately shutdown job",
+                    "description": "Immediately terminate job, all output data will be lost (use with caution). ",
                     "operationId": "shutdown_job",
                     "parameters": [
                         {
@@ -1186,8 +1186,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/share/": {
                 "post": {
-                    "summary": "Share a job with another user",
-                    "description": "Share job with another user in your organization",
+                    "summary": "🧪 [EXPERIMENTAL] Share a job with another user",
+                    "description": "Share job with another user in your organization. ",
                     "operationId": "share_job",
                     "parameters": [
                         {
@@ -1219,8 +1219,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/cluster_statuses/": {
                 "get": {
-                    "summary": "Get job cluster status history",
-                    "description": "Get the cluster status history for a job",
+                    "summary": "🧪 [EXPERIMENTAL] Get job cluster status history",
+                    "description": "Get the cluster status history for a job. ",
                     "operationId": "get_job_cluster_statuses",
                     "parameters": [
                         {
@@ -1235,8 +1235,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/extendedlogs/": {
                 "get": {
-                    "summary": "Get job extended logs",
-                    "description": "Get comprehensive job logs including statuses and user logs",
+                    "summary": "🧪 [EXPERIMENTAL] Get job extended logs",
+                    "description": "Get comprehensive job logs including statuses and user logs. ",
                     "operationId": "get_job_extended_logs",
                     "parameters": [
                         {
@@ -1251,8 +1251,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/instances/": {
                 "get": {
-                    "summary": "List job instances",
-                    "description": "Get VM instances for a job",
+                    "summary": "🧪 [EXPERIMENTAL] List job instances",
+                    "description": "Get VM instances for a job. ",
                     "operationId": "list_job_instances",
                     "parameters": [
                         {
@@ -1267,8 +1267,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/custom-fields/": {
                 "get": {
-                    "summary": "List custom fields on a job",
-                    "description": "Get custom field definitions and values for a job",
+                    "summary": "🧪 [EXPERIMENTAL] List custom fields on a job",
+                    "description": "Get custom field definitions and values for a job. ",
                     "operationId": "list_job_custom_fields",
                     "parameters": [
                         {
@@ -1281,8 +1281,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                     "responses": {"200": {"description": "Job custom fields"}},
                 },
                 "post": {
-                    "summary": "Submit custom field values for a job",
-                    "description": "Set custom field values on a job",
+                    "summary": "🧪 [EXPERIMENTAL] Submit custom field values for a job",
+                    "description": "Set custom field values on a job. ",
                     "operationId": "submit_job_custom_fields",
                     "parameters": [
                         {
@@ -1321,8 +1321,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/custom-fields/assigned/": {
                 "post": {
-                    "summary": "Assign custom fields to a job",
-                    "description": "Create custom fields specific to a job",
+                    "summary": "🧪 [EXPERIMENTAL] Assign custom fields to a job",
+                    "description": "Create custom fields specific to a job. ",
                     "operationId": "assign_job_custom_fields",
                     "parameters": [
                         {
@@ -1376,8 +1376,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/tags/": {
                 "get": {
-                    "summary": "Get job tags",
-                    "description": "List all tags on a job",
+                    "summary": "🧪 [EXPERIMENTAL] Get job tags",
+                    "description": "List all tags on a job. ",
                     "operationId": "list_job_tags",
                     "parameters": [
                         {
@@ -1390,8 +1390,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                     "responses": {"200": {"description": "Job tags"}},
                 },
                 "post": {
-                    "summary": "Add tag to job",
-                    "description": "Add a new tag to a job",
+                    "summary": "🧪 [EXPERIMENTAL] Add tag to job",
+                    "description": "Add a new tag to a job. ",
                     "operationId": "add_job_tag",
                     "parameters": [
                         {
@@ -1423,8 +1423,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/tags/{tag_name}/": {
                 "delete": {
-                    "summary": "Remove tag from job",
-                    "description": "Remove a specific tag from a job",
+                    "summary": "🧪 [EXPERIMENTAL] Remove tag from job",
+                    "description": "Remove a specific tag from a job. ",
                     "operationId": "remove_job_tag",
                     "parameters": [
                         {
@@ -1445,8 +1445,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/clone/": {
                 "post": {
-                    "summary": "Clone a job",
-                    "description": "Create a new job as a copy of an existing job",
+                    "summary": "🧪 [EXPERIMENTAL] Clone a job",
+                    "description": "Create a new job as a copy of an existing job. ",
                     "operationId": "clone_job",
                     "parameters": [
                         {
@@ -1477,8 +1477,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/metrics/": {
                 "get": {
-                    "summary": "Get job performance metrics",
-                    "description": "Get CPU, memory, and other performance metrics for a running job",
+                    "summary": "🧪 [EXPERIMENTAL] Get job performance metrics",
+                    "description": "Get CPU, memory, and other performance metrics for a running job. ",
                     "operationId": "get_job_metrics",
                     "parameters": [
                         {
@@ -1511,8 +1511,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/cost/": {
                 "get": {
-                    "summary": "Get job cost information",
-                    "description": "Get detailed cost breakdown for a job",
+                    "summary": "🧪 [EXPERIMENTAL] Get job cost information",
+                    "description": "Get detailed cost breakdown for a job. ",
                     "operationId": "get_job_cost",
                     "parameters": [
                         {
@@ -1527,8 +1527,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/{job_id}/workspace/": {
                 "get": {
-                    "summary": "Get job workspace details",
-                    "description": "Get workspace configuration and access details for a job",
+                    "summary": "🧪 [EXPERIMENTAL] Get job workspace details",
+                    "description": "Get workspace configuration and access details for a job. ",
                     "operationId": "get_job_workspace",
                     "parameters": [
                         {
@@ -1543,16 +1543,16 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/jobs/custom-fields/": {
                 "get": {
-                    "summary": "List workspace custom fields",
-                    "description": "Get all custom field definitions available in the workspace",
+                    "summary": "🧪 [EXPERIMENTAL] List workspace custom fields",
+                    "description": "Get all custom field definitions available in the workspace. ",
                     "operationId": "list_workspace_custom_fields",
                     "responses": {"200": {"description": "Workspace custom fields"}},
                 },
             },
             "/data/jobs": {
                 "get": {
-                    "summary": "List jobs metadata",
-                    "description": "Get comprehensive job metadata for analytics (Beta endpoint)",
+                    "summary": "🧪 [EXPERIMENTAL] List jobs metadata",
+                    "description": "Get comprehensive job metadata for analytics. ",
                     "operationId": "list_jobs_metadata",
                     "parameters": [
                         {
@@ -1594,15 +1594,15 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/data/jobs/fields": {
                 "get": {
-                    "summary": "List available metadata fields",
-                    "description": "Get all available fields for jobs metadata endpoint (Beta)",
+                    "summary": "🧪 [EXPERIMENTAL] List available metadata fields",
+                    "description": "Get all available fields for jobs metadata endpoint (Beta). ",
                     "operationId": "list_jobs_metadata_fields",
                     "responses": {"200": {"description": "Available fields"}},
                 },
             },
             "/files/contents/": {
                 "post": {
-                    "summary": "Upload binary file",
+                    "summary": "🧪 [EXPERIMENTAL] Upload binary file",
                     "description": "Upload a binary file to Rescale using multipart/form-data (max 5GB). For text files with MCP client compatibility, use POST /files/ instead. Files larger than 5GB should use Rescale CLI, Transfer Manager, or Enhanced Uploads.",
                     "operationId": "upload_file",
                     "requestBody": {
@@ -1725,7 +1725,7 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                     },
                 },
                 "put": {
-                    "summary": "Upload binary file (alternative method)",
+                    "summary": "🧪 [EXPERIMENTAL] Upload binary file (alternative method)",
                     "description": "Upload a binary file to Rescale using PUT method with multipart/form-data (max 5GB). For text files with MCP client compatibility, use POST /files/ instead. Files larger than 5GB should use Rescale CLI, Transfer Manager, or Enhanced Uploads.",
                     "operationId": "upload_file_put",
                     "requestBody": {
@@ -1843,8 +1843,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
             },
             "/files/{file_id}/tags/": {
                 "get": {
-                    "summary": "Get file tags",
-                    "description": "List all tags on a file",
+                    "summary": "🧪 [EXPERIMENTAL] Get file tags",
+                    "description": "List all tags on a file. ",
                     "operationId": "list_file_tags",
                     "parameters": [
                         {
@@ -1881,8 +1881,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                     },
                 },
                 "post": {
-                    "summary": "Add tag to file",
-                    "description": "Add a new or existing tag to a file",
+                    "summary": "🧪 [EXPERIMENTAL] Add tag to file",
+                    "description": "Add a new or existing tag to a file. ",
                     "operationId": "add_file_tag",
                     "parameters": [
                         {
@@ -1933,8 +1933,8 @@ def get_rescale_api_spec(base_url: str = "https://platform.rescale.com/api/v3"):
                     },
                 },
                 "delete": {
-                    "summary": "Remove tag from file",
-                    "description": "Remove a tag from a file",
+                    "summary": "🧪 [EXPERIMENTAL] Remove tag from file",
+                    "description": "Remove a tag from a file. ",
                     "operationId": "remove_file_tag",
                     "parameters": [
                         {

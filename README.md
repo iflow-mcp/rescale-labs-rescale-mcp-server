@@ -20,11 +20,6 @@ pip install git+https://github.com/rescale/rescale-mcp.git
 uv add git+https://github.com/rescale/rescale-mcp.git
 ```
 
-### Prerequisites
-- **Python 3.11+**: `python3 --version`
-- **Git**: For repository access
-- **pip or uv**: Package manager
-
 ### Claude Desktop Setup
 1. Get your API token from: https://platform.rescale.com/user/settings/
 2. Find your command path by running: `which rescale-mcp-server` (after activating your environment)
@@ -43,11 +38,6 @@ uv add git+https://github.com/rescale/rescale-mcp.git
   }
 }
 ```
-
-**Examples for different installations:**
-- **Global pip**: `"command": "rescale-mcp-server"`
-- **pyenv**: `"command": "/Users/YOUR_USERNAME/.pyenv/shims/rescale-mcp-server"`
-
 3. Restart Claude Desktop
 4. You'll see Rescale API tools available in Claude!
 

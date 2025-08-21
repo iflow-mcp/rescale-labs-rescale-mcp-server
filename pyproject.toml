@@ -1,7 +1,7 @@
 [project]
 name = "rescale-mcp-server"
 version = "0.1.0"
-description = "MCP server for Rescale Platform API integration - Internal use only"
+description = "MCP server for Rescale Platform API integration"
 authors = [{ name = "Rescale Developers", email = "dev@rescale.com" }]
 readme = "README.md"
 requires-python = ">=3.10"

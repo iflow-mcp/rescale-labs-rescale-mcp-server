@@ -21,6 +21,7 @@ import httpx
 from fastmcp import FastMCP
 
 from .rescale_api_spec import get_rescale_api_spec
+from .tool_filters import filter_experimental_tools
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -38,13 +39,21 @@ def create_rescale_client(user_token: str, base_url: str) -> httpx.AsyncClient:
     )
 
 
-def create_api_mcp_server(user_token: str, base_url: str) -> FastMCP:
+def create_api_mcp_server(
+    user_token: str,
+    base_url: str,
+    include_experimental: bool = False,
+) -> FastMCP:
     """Create MCP server from Rescale API specification."""
 
     client = create_rescale_client(user_token, base_url)
 
+    # Get the OpenAPI spec and filter untested tools if needed
+    openapi_spec = get_rescale_api_spec(base_url)
+    openapi_spec = filter_experimental_tools(openapi_spec, include_experimental)
+
     mcp = FastMCP.from_openapi(
-        openapi_spec=get_rescale_api_spec(base_url),
+        openapi_spec=openapi_spec,
         client=client,
         name="Rescale Platform API MCP Server",
         route_maps=[],
@@ -94,19 +103,27 @@ def main():
     )
     parser.add_argument("--token", required=True, help="Rescale API token (required)")
     parser.add_argument("--base-url", required=True, help="Rescale API base URL")
+    parser.add_argument(
+        "--include-experimental",
+        action="store_true",
+        help="Include experimental tools (marked with 🧪 [EXPERIMENTAL])",
+    )
 
     args = parser.parse_args()
 
     # Get token and base URL from arguments
     user_token = args.token
     base_url = args.base_url
+    include_experimental = args.include_experimental
 
     logger.info("🚀 Starting Rescale API MCP Server")
     logger.info(f"🔑 Token: {user_token[:10]}...")
     logger.info(f"🌐 Base URL: {base_url}")
+    if include_experimental:
+        logger.info("⚠️ Including untested tools")
 
     try:
-        mcp = create_api_mcp_server(user_token, base_url)
+        mcp = create_api_mcp_server(user_token, base_url, include_experimental)
 
         if args.transport == "http":
             logger.info(f"🌐 Starting HTTP server on http://{args.host}:{args.port}")
