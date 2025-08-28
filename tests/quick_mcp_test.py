@@ -33,19 +33,13 @@ async def main():
 
         print("\n🌐 Select API environment:")
         print("1. Production (https://platform.rescale.com/api/v3)")
-        print("2. Staging (https://platform-stage.rescale.com/api/v3)")
-        print("3. Local development (http://platform-local.rescale.com:8630/api/v3)")
-        print("4. Custom URL")
+        print("2. Custom URL")
 
-        choice = input("\nEnter choice (1-3, default=1): ").strip() or "1"
+        choice = input("\nEnter choice (1-2, default=1): ").strip() or "1"
 
         if choice == "1":
             base_url = "https://platform.rescale.com/api/v3"
         elif choice == "2":
-            base_url = "https://platform-stage.rescale.com/api/v3"
-        elif choice == "3":
-            base_url = "http://platform-local.rescale.com:8630/api/v3"
-        elif choice == "4":
             base_url = input("Enter custom base URL: ").strip()
             if not base_url:
                 print("❌ Base URL is required!")
