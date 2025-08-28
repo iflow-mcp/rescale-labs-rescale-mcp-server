@@ -137,7 +137,7 @@ async def main():
                 # Test calling different tools to see which work
                 tools_to_test = [
                     "list_core_types",
-                    "list_analyses",
+                    "list_minimal_analyses",
                     "list_jobs",
                     "list_files",
                 ]
@@ -145,8 +145,15 @@ async def main():
                 for tool_name in tools_to_test:
                     logger.info(f"🧪 Testing {tool_name} tool...")
                     try:
-                        # Use smaller page size for list_files to avoid timeout
-                        params = {"page_size": 5} if tool_name == "list_files" else {}
+                        # Use smaller page size for list tools to avoid timeout
+                        if tool_name in ["list_files", "list_jobs"]:
+                            params = (
+                                {"page_size": 2, "owner": 1}
+                                if tool_name == "list_files"
+                                else {"page_size": 2}
+                            )
+                        else:
+                            params = {}
                         result = await session.call_tool(tool_name, params)
                         print(f"\n✅ {tool_name} tool executed successfully!")
                         if hasattr(result, "content") and result.content:
