@@ -1,3 +1,4 @@
+import copy
 from typing import Set
 
 # Tools that are experimental and may not work correctly
@@ -18,7 +19,7 @@ def filter_experimental_tools(openapi_spec, include_experimental=False):
     if include_experimental:
         return openapi_spec
 
-    spec = openapi_spec.copy()
+    spec = copy.deepcopy(openapi_spec)
     paths_to_remove = []
 
     for path, methods in spec.get("paths", {}).items():

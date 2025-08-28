@@ -1,7 +1,5 @@
 # Rescale MCP Server
 
-**For internal Rescale use only**
-
 A Model Context Protocol (MCP) server that provides access to Rescale's Platform API through Claude Desktop and other MCP clients.
 
 ## Installation & Usage
@@ -13,11 +11,12 @@ A Model Context Protocol (MCP) server that provides access to Rescale's Platform
 
 ### Quick Installation
 ```bash
-# Or install directly with pip
-pip install git+https://github.com/rescale/rescale-mcp.git
+brew install python@3.11
+python3 -m venv venv
+source venv/bin/activate
+python3 --version # make sure its 3.11+
 
-# Or install with uv (faster, install uv first: pip install uv)
-uv add git+https://github.com/rescale/rescale-mcp.git
+pip install git+https://github.com/rescale/rescale-mcp.git
 ```
 
 ### Claude Desktop Setup
@@ -41,7 +40,40 @@ uv add git+https://github.com/rescale/rescale-mcp.git
 3. Restart Claude Desktop
 4. You'll see Rescale API tools available in Claude!
 
-**Available Features:** Job management, file operations, hardware/software catalogs, project billing, and more.
+**Available Features:**
+- **Job Management**: Create, submit, monitor, and control compute jobs and workstations
+- **File Operations**: Upload, download, and manage files and job results
+- **Resource Discovery**: Browse available hardware, software.
+- **Detailed Documentation**: For a complete list of available tools and their usage, see the [documentation](./docs/TOOLS.md)
+
+## Usage Examples
+
+The `examples/` directory contains sample integration code showing how to use the Rescale MCP server programmatically:
+
+### HTTP Client Example
+```bash
+# Start the MCP server in HTTP mode (in one terminal)
+python -m src.rescale_api_mcp_server.cli --token YOUR_TOKEN --transport http --port 8000
+
+# Run the HTTP client example (in another terminal)
+cd examples/http
+python simple_http_client.py
+```
+
+The HTTP client uses the FastMCP library for clean, high-level integration with MCP servers.
+
+### STDIO Client Example
+```bash
+# Run the STDIO client (no separate server needed)
+cd examples/stdio
+python simple_stdio_client.py
+```
+
+The STDIO client demonstrates direct MCP protocol communication via subprocess, showing lower-level integration.
+
+Both examples will list your Rescale jobs and display detailed job information. Make sure you have:
+- Your Rescale API token set in the environment variable `RESCALE_API_TOKEN`
+- Or modify the examples to include your token directly
 
 ## For Developers
 
@@ -56,8 +88,8 @@ uv venv
 source .venv/bin/activate  # On macOS/Linux
 uv sync
 
-# Test the MCP server
-python tests/mcp_client_test.py
+# Test to verify
+python tests/quick_test.py
 ```
 
 ### Manual Server Testing
@@ -68,5 +100,26 @@ python src/rescale_api_mcp_server/server.py --token YOUR_TOKEN --base-url https:
 # HTTP mode for web testing
 python src/rescale_api_mcp_server/server.py --token YOUR_TOKEN --base-url https://platform.rescale.com/api/v3 --transport http --port 8000
 ```
+
+### Running Tests
+```bash
+# Run only unit tests (no API calls required)
+python -m pytest tests/unit/ -v
+
+# Run only integration tests (requires API token)
+RESCALE_API_TOKEN="your_token_here" python -m pytest tests/integration/ -v
+
+# Run specific test files
+python -m pytest tests/unit/test_tool_filters.py -v
+python -m pytest tests/integration/test_job_tools.py -v -s
+
+# Run with custom base URL (optional)
+RESCALE_API_TOKEN="your_token_here" RESCALE_BASE_URL="https://custom.rescale.com/api/v3" python -m pytest tests/integration/ -v
+```
+
+**Test Requirements:**
+- **Unit Tests**: No special requirements - test individual components in isolation
+- **Integration Tests**: Require `RESCALE_API_TOKEN` environment variable for real API calls
+- **Optional**: Set `RESCALE_BASE_URL` to test against different Rescale environments (defaults to `https://platform.rescale.com/api/v3`)
 
 **Requirements:** Python 3.11+, uv package manager, valid Rescale API token

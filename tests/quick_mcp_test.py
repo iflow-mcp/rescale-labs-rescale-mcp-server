@@ -168,15 +168,15 @@ async def main():
                         print(f"\n❌ Error calling {tool_name}: {e}")
                         if "timeout" in str(e).lower():
                             print(
-                                f"   ⏰ Timeout - {tool_name} endpoint taking too long"
+                                f"   ⏰ Timeout - {tool_name} endpoint taking too long",
                             )
                         elif "503" in str(e):
                             print(
-                                f"   🔍 503 Service Unavailable - {tool_name} endpoint is down"
+                                f"   🔍 503 Service Unavailable - {tool_name} endpoint is down",
                             )
                         elif "404" in str(e):
                             print(
-                                f"   🔍 404 Not Found - {tool_name} endpoint doesn't exist"
+                                f"   🔍 404 Not Found - {tool_name} endpoint doesn't exist",
                             )
                         elif "connection" in str(e).lower():
                             print(f"   🔍 Connection issue - network problem")
@@ -191,7 +191,7 @@ async def main():
                     resources_result = await session.list_resources()
                     if resources_result.resources:
                         print(
-                            f"\n📚 Found {len(resources_result.resources)} resources:"
+                            f"\n📚 Found {len(resources_result.resources)} resources:",
                         )
                         for resource in resources_result.resources:
                             print(f"  • {resource.uri}: {resource.name}")
@@ -210,7 +210,7 @@ async def main():
         print("3. Verify the server path in this script")
         print("4. Try running the server manually:")
         print(
-            f"   python src/rescale_api_mcp_server/server.py --token {token[:10]}... --base-url {base_url}"
+            f"   python src/rescale_api_mcp_server/server.py --token {token[:10]}... --base-url {base_url}",
         )
 
 
