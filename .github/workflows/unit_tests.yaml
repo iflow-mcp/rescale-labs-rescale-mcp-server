@@ -15,8 +15,8 @@ jobs:
           fetch-depth: 0
       - name: Set up Python and uv
         uses: ./.github/workflows/actions/setup-composite
-      - name: Run pytest
+      - name: Run Unit Tests
         run: |
           changed_python_files=$(git diff --diff-filter=d --name-only origin/${{ github.base_ref }}..HEAD | grep "\.py$" | grep -vE "config|examples|fabfile|manage.py|migrations|venv|build" | tr '\n' ' ' || true)
           if [ -n "$changed_python_files" ];then uv sync --group dev;else exit 0; fi
-          uv run --group dev pytest -vv --cov="src" .
+          uv run --group dev pytest -vv --cov="src" tests/unit/

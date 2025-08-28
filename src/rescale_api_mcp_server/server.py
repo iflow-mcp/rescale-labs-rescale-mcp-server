@@ -20,6 +20,7 @@ os.environ["FASTMCP_EXPERIMENTAL_ENABLE_NEW_OPENAPI_PARSER"] = "true"
 import httpx
 from fastmcp import FastMCP
 
+from .custom_tools import register_custom_tools
 from .rescale_api_spec import get_rescale_api_spec
 from .tool_filters import filter_experimental_tools
 
@@ -58,6 +59,9 @@ def create_api_mcp_server(
         name="Rescale Platform API MCP Server",
         route_maps=[],
     )
+
+    # Register custom tools
+    register_custom_tools(mcp, base_url, user_token)
 
     return mcp
 

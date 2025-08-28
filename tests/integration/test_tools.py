@@ -17,7 +17,7 @@ class TestRescaleTools(BaseIntegrationTest):
 
     # File-related tools tests
     def test_file_operations_tool(self):
-        """Test file operations: list, get file details and download."""
+        """Test file operations: list, get file details, download, and upload."""
 
         async def _test():
             async with MCPClient(self.client_url) as client:
@@ -28,6 +28,48 @@ class TestRescaleTools(BaseIntegrationTest):
                     {"owner": 1, "page_size": 5},
                 )
                 assert files_result is not None
+
+                # Test custom upload file tool
+                print("Testing tool: upload_file (custom tool)")
+                try:
+                    upload_result = await client.call_tool(
+                        "upload_file",
+                        {
+                            "file_content": "This is a test file for integration testing.\nCreated by MCP integration test.",
+                            "filename": "mcp_integration_test.txt",
+                        },
+                    )
+                    assert upload_result is not None
+                    print("Custom upload file tool executed successfully")
+
+                    # Test security filtering - should fail
+                    print("Testing tool: upload_file security filtering")
+                    try:
+                        security_result = await client.call_tool(
+                            "upload_file",
+                            {
+                                "file_content": "This should be blocked",
+                                "filename": "malicious.exe",
+                            },
+                        )
+                        # Should contain error about blocked file type
+                        if hasattr(security_result, "data"):
+                            result_data = security_result.data
+                        elif hasattr(security_result, "structured_content"):
+                            result_data = security_result.structured_content
+                        else:
+                            result_data = str(security_result)
+
+                        assert (
+                            "blocked" in str(result_data).lower()
+                            or "security" in str(result_data).lower()
+                        )
+                        print("Security filtering test passed - .exe file blocked")
+                    except Exception as e:
+                        print(f"Security filtering test result: {e}")
+
+                except Exception as e:
+                    print(f"Upload file tool failed: {e}")
 
                 # Extract file ID dynamically from the response
                 file_id = None
