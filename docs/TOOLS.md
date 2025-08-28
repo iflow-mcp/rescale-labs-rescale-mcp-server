@@ -144,6 +144,17 @@ Stops a running job.
 result = await client.call_tool("stop_job", {"job_id": "abcd1234"})
 ```
 
+### delete_job
+Deletes a saved job (cannot delete running jobs).
+
+**Parameters:**
+- `job_id`: ID of the job to delete
+
+**Example:**
+```python
+result = await client.call_tool("delete_job", {"job_id": "abcd1234"})
+```
+
 ## Workstation Tools
 
 ### suspend_job
@@ -171,17 +182,46 @@ result = await client.call_tool("resume_job", {"job_id": "abcd1234"})
 ## File Management Tools
 
 ### list_files
-Lists files owned by or shared with the authenticated user.
+Lists files owned by the user.
 
 **Parameters:**
 - `page` (optional): Page number for pagination (starts at 1)
 - `page_size` (optional): Number of results per page
-- `owner` (optional): Owner ID to filter files by
 - `search` (optional): Search term to filter files by name
+- `owner` (optional): Set to 1 to show only owned files, exclude shared files
 
 **Example:**
 ```python
 result = await client.call_tool("list_files", {"page_size": 10, "owner": 1})
+```
+
+### upload_file
+Upload a file to the Rescale platform (text or base64-encoded binary).
+
+**Parameters:**
+- `file_content`: File content as text or base64-encoded string for binary files
+- `filename`: Name of the file
+- `folder_id` (optional): Folder ID to upload to (unused, for compatibility)
+- `file_type_id` (optional): File type ID (unused, for compatibility)
+
+**Security Note:** Blocks executable and potentially malicious file types (.exe, .bat, .sh, etc.)
+
+**Examples:**
+```python
+# Upload a text file
+result = await client.call_tool("upload_file", {
+    "file_content": "Hello, world!",
+    "filename": "hello.txt"
+})
+
+# Upload a binary file (base64-encoded)
+import base64
+with open("data.png", "rb") as f:
+    file_content = base64.b64encode(f.read()).decode()
+result = await client.call_tool("upload_file", {
+    "file_content": file_content,
+    "filename": "data.png"
+})
 ```
 
 ### get_file
@@ -257,10 +297,12 @@ result = await client.call_tool("list_minimal_analyses", {"page_size": 10})
 
 A typical workflow might look like:
 
-1. Use `list_files` to find input files
-2. Use `list_core_types` and `list_analyses` to select hardware and software
-3. Use `create_job` to set up a job with the desired configuration
-4. Use `submit_job` to start the job
-5. Use `get_job_statuses` to monitor the job's progress
-6. Use `get_job_files` to retrieve results when the job completes
-7. Use `stop_job` to terminate the job if needed
+1. Use `upload_file` to upload input files (if needed)
+2. Use `list_files` to find and fetch input files
+3. Use `list_core_types` and `list_minimal_analyses` to select hardware and software
+4. Use `create_job` to set up a job with the desired configuration
+5. Use `submit_job` to start the job
+6. Use `get_job_statuses` to monitor the job's progress
+7. Use `get_job_files` to retrieve results when the job completes
+8. Use `download_file` to download specific result files
+9. Use `stop_job` or `delete_job` to clean up resources if needed
