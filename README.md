@@ -3,13 +3,13 @@
 A Model Context Protocol (MCP) server that provides access to Rescale's Platform API through Claude Desktop and other MCP clients.
 
 
-<img width="1312" height="819" alt="image" src="https://github.com/user-attachments/assets/42d6333e-8119-49af-9648-5eda222067d0" />
+<img width="1312" height="819" alt="list jobs" src="https://github.com/user-attachments/assets/42d6333e-8119-49af-9648-5eda222067d0" />
 
 
-<img width="160" height="160" alt="image" src="https://github.com/user-attachments/assets/0d995680-ac8d-4f97-99b0-db103208c4bd" />
+<img width="1312" height="848" alt="image" src="https://github.com/user-attachments/assets/5d5763d6-a385-48dc-8fc4-046edc310bef" />
 
 
-<img width="160" height="160" alt="image" src="https://github.com/user-attachments/assets/11c30f3b-8c7e-4e5f-9a5e-61e63c510ff5" />
+<img width="1312" height="848" alt="image" src="https://github.com/user-attachments/assets/2792a3e2-b100-41bb-b768-b40b78792b20" />
 
 
 ## Installation & Usage
