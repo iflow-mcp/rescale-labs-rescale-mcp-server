@@ -1,6 +1,7 @@
 # Rescale MCP Server
 
 A Model Context Protocol (MCP) server that provides access to Rescale's Platform API through Claude Desktop and other MCP clients.
+<img width="1312" height="819" alt="image" src="https://github.com/user-attachments/assets/42d6333e-8119-49af-9648-5eda222067d0" />
 
 ## Installation & Usage
 
