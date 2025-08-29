@@ -6,6 +6,11 @@ A Model Context Protocol (MCP) server that provides access to Rescale's Platform
 <img width="1312" height="819" alt="image" src="https://github.com/user-attachments/assets/42d6333e-8119-49af-9648-5eda222067d0" />
 
 
+<img width="160" height="160" alt="image" src="https://github.com/user-attachments/assets/0d995680-ac8d-4f97-99b0-db103208c4bd" />
+
+
+<img width="160" height="160" alt="image" src="https://github.com/user-attachments/assets/11c30f3b-8c7e-4e5f-9a5e-61e63c510ff5" />
+
 
 ## Installation & Usage
 
