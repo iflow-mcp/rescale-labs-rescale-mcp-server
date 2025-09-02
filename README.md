@@ -37,7 +37,7 @@ pip install git+https://github.com/rescale/rescale-mcp.git
 ```json
 {
   "mcpServers": {
-    "rescale-api": {
+    "rescale": {
       "command": "REPLACE_WITH_YOUR_PATH_FROM_STEP_2",
       "args": [
         "--token", "REPLACE_WITH_YOUR_API_TOKEN",
@@ -106,7 +106,7 @@ Both examples will list your Rescale jobs and display detailed job information. 
 ### Development Setup
 ```bash
 # Clone repository
-git clone https://github.com/rescale/rescale-mcp.git
+git clone https://github.com/rescale-labs/rescale-mcp-server.git
 cd rescale-mcp
 
 # Create virtual environment and install dependencies
@@ -149,3 +149,6 @@ RESCALE_API_TOKEN="your_token_here" RESCALE_BASE_URL="https://custom.rescale.com
 - **Optional**: Set `RESCALE_BASE_URL` to test against different Rescale environments (defaults to `https://platform.rescale.com/api/v3`)
 
 **Requirements:** Python 3.11+, uv package manager, valid Rescale API token
+
+## License
+All code and tools shared at Rescale-Labs are licensed under the MIT [License](./LICENSE).
