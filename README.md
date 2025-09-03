@@ -23,7 +23,7 @@ python3 -m venv venv
 source venv/bin/activate
 python3 --version # make sure its 3.11+
 
-pip install git+https://github.com/rescale/rescale-mcp.git
+pip install git+https://github.com/rescale-labs/rescale-mcp-server.git
 ```
 
 ### Claude Desktop Setup
