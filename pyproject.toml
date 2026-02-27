@@ -1,5 +1,5 @@
 [project]
-name = "rescale-mcp-server"
+name = "iflow-mcp_rescale-labs-rescale-mcp-server"
 version = "0.1.0"
 description = "MCP server for Rescale Platform API integration"
 authors = [{ name = "Rescale Developers", email = "support@rescale.com" }]
